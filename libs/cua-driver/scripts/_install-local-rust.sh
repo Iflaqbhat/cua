@@ -590,6 +590,8 @@ if [ "$INSTALL_AUTOSTART" = true ]; then
     <string>$INSTALLED_BIN</string>
     <string>serve</string>
   </array>
+  <key>ProcessType</key>
+  <string>Interactive</string>
   <key>RunAtLoad</key><true/>
   <key>KeepAlive</key><true/>
   <key>StandardOutPath</key><string>$HOME_DIR/serve.out.log</string>
