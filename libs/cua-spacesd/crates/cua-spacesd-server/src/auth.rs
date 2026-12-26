@@ -951,6 +951,7 @@ pub const BACKGROUND_GRPC_METHODS: &[&str] = &[
     "/cua.env.v1.HostSpacesService/GetHostSpaces",
     "/cua.env.v1.HostJobsService/ListHostJobs",
     "/cua.env.v1.HostJobsService/GetHostJob",
+    "/cua.env.v1.ProcessService/ListProcesses",
     "/cua.env.v1.TunnelService/ListForwards",
     "/cua.env.v1.TunnelService/GetHotspotStatus",
     "/cua.env.v1.VolumeService/GetVolumeStatus",

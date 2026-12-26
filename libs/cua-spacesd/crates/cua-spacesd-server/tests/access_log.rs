@@ -340,6 +340,7 @@ async fn calls_are_classified_by_route_not_by_the_caller() {
         "/cua.env.v1.PresenceService/UpdateCursor",
         "/cua.env.v1.HostSpacesService/GetHostSpaces",
         "/cua.env.v1.StreamService/OpenMedia",
+        "/cua.env.v1.ProcessService/ListProcesses",
         "/cua.env.v1.ProcessService/StartProcess",
         "/cua.env.v1.ComputerService/Screenshot",
     ] {
@@ -353,6 +354,7 @@ async fn calls_are_classified_by_route_not_by_the_caller() {
             "PresenceService/UpdateCursor (background)",
             "HostSpacesService/GetHostSpaces (background)",
             "StreamService",
+            "ProcessService/ListProcesses (background)",
             "ProcessService",
         ],
         "the screenshot is recorded by its handler, with its size"
