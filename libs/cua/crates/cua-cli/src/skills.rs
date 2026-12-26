@@ -25,8 +25,16 @@ pub fn dir() -> PathBuf {
 
 /// `name`, `description` and body of a SKILL.md, when well-formed.
 pub fn parse_front_matter(content: &str) -> Option<(String, String, String)> {
-    let rest = content.strip_prefix("---\n")?;
-    let (fm, body) = rest.split_once("\n---\n")?;
+    let (opening, rest) = content.split_once('\n')?;
+    if opening.trim_end_matches('\r') != "---" {
+        return None;
+    }
+    let mut offset = 0;
+    let (fm, body) = rest.split_inclusive('\n').find_map(|line| {
+        let start = offset;
+        offset += line.len();
+        matches!(line, "---\n" | "---\r\n").then(|| (&rest[..start], &rest[offset..]))
+    })?;
     let get = |k: &str| {
         fm.lines()
             .find_map(|l| l.strip_prefix(&format!("{k}:")))
@@ -649,6 +657,16 @@ mod tests {
             parse_front_matter("---\nname: x\ndescription: does y\n---\n\n# x\n").unwrap();
         assert_eq!((n.as_str(), d.as_str(), b.as_str()), ("x", "does y", "# x"));
         assert!(parse_front_matter("# no front matter").is_none());
+    }
+
+    #[test]
+    fn front_matter_accepts_windows_line_endings() {
+        let crlf =
+            "---\r\nname: demo\r\ndescription: Test skill\r\n---\r\n\r\n# demo\r\nsecond line\r\n";
+        let (name, description, body) = parse_front_matter(crlf).unwrap();
+        assert_eq!(name, "demo");
+        assert_eq!(description, "Test skill");
+        assert_eq!(body, "# demo\r\nsecond line");
     }
 
     #[test]
